@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HMS MVP — 14 Week Project Timeline</title>
+<link rel="stylesheet" href="styles.css">
+<style>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+:root{--bg:#0a0f1a;--card:#111827;--border:#1e293b;--accent:#6366f1;--accent2:#818cf8;--green:#22c55e;--red:#ef4444;--yellow:#f59e0b;--orange:#f97316;--cyan:#06b6d4;--text:#e2e8f0;--muted:#94a3b8;--white:#ffffff}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;padding:40px}
+
+/* Header */
+.header{text-align:center;padding:60px 40px;background:linear-gradient(135deg,#1e1b4b,#312e81,#1e1b4b);border-radius:20px;margin-bottom:40px;border:1px solid rgba(99,102,241,.3);position:relative;overflow:hidden}
+.header::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(circle,rgba(99,102,241,.08) 0%,transparent 70%);animation:pulse 4s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+.header h1{font-size:2.5rem;font-weight:900;background:linear-gradient(135deg,#c7d2fe,#818cf8,#6366f1);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:8px;position:relative}
+.header .sub{font-size:1.1rem;color:var(--muted);font-weight:400;position:relative}
+.header .org{font-size:.9rem;color:var(--accent2);font-weight:600;margin-top:12px;position:relative;letter-spacing:2px;text-transform:uppercase}
+
+/* Info Grid */
+.info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-bottom:40px}
+.info-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;text-align:center}
+.info-card .label{font-size:.75rem;text-transform:uppercase;letter-spacing:1.5px;color:var(--muted);margin-bottom:6px}
+.info-card .value{font-size:1.1rem;font-weight:700;color:var(--white)}
+.info-card.accent .value{color:var(--accent2)}
+.info-card.green .value{color:var(--green)}
+.info-card.red .value{color:var(--red)}
+.info-card.yellow .value{color:var(--yellow)}
+
+/* Section */
+.section{margin-bottom:40px}
+.section-title{font-size:1.4rem;font-weight:800;margin-bottom:20px;padding-bottom:10px;border-bottom:2px solid var(--border);display:flex;align-items:center;gap:10px}
+.section-title .icon{font-size:1.6rem}
+
+/* Team Table */
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:12px;overflow:hidden;border:1px solid var(--border)}
+th{background:#1e1b4b;color:var(--accent2);font-size:.75rem;text-transform:uppercase;letter-spacing:1px;padding:14px 16px;text-align:left;font-weight:700}
+td{padding:12px 16px;border-bottom:1px solid var(--border);font-size:.9rem}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:rgba(99,102,241,.05)}
+.role-badge{display:inline-block;padding:3px 10px;border-radius:20px;font-size:.75rem;font-weight:600}
+.role-lead{background:rgba(99,102,241,.2);color:var(--accent2)}
+.role-stake{background:rgba(6,182,212,.2);color:var(--cyan)}
+.role-dev{background:rgba(34,197,94,.2);color:var(--green)}
+
+/* Gantt Chart */
+.gantt-container{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:24px;overflow-x:auto}
+.gantt{display:grid;grid-template-columns:180px 1fr;min-width:900px;gap:0}
+.gantt-header{display:contents}
+.gantt-header .label-col{background:#1e1b4b;padding:10px 16px;font-weight:700;font-size:.8rem;color:var(--accent2);border-bottom:1px solid var(--border);border-radius:8px 0 0 0}
+.gantt-header .timeline-col{background:#1e1b4b;display:flex;border-bottom:1px solid var(--border);border-radius:0 8px 0 0;overflow:hidden}
+.gantt-header .week-header{flex:1;text-align:center;padding:10px 2px;font-size:.65rem;font-weight:600;color:var(--muted);border-right:1px solid rgba(255,255,255,.05);min-width:55px}
+.gantt-header .week-header.eid{background:rgba(239,68,68,.15);color:var(--red)}
+.gantt-header .week-header.exam{background:rgba(245,158,11,.15);color:var(--yellow)}
+
+.gantt-row{display:contents}
+.gantt-row .label-col{padding:14px 16px;font-size:.8rem;font-weight:600;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px;background:var(--card)}
+.gantt-row .timeline-col{display:flex;border-bottom:1px solid var(--border);position:relative;background:var(--card)}
+.gantt-row .week-cell{flex:1;min-height:44px;border-right:1px solid rgba(255,255,255,.03);position:relative;min-width:55px}
+.gantt-row .week-cell.eid-bg{background:rgba(239,68,68,.04)}
+.gantt-row .week-cell.exam-bg{background:rgba(245,158,11,.04)}
+
+.bar-container{position:absolute;top:0;left:0;right:0;bottom:0;display:flex;align-items:center;pointer-events:none}
+.gantt-bar{height:26px;border-radius:6px;position:absolute;top:50%;transform:translateY(-50%);display:flex;align-items:center;padding:0 8px;font-size:.6rem;font-weight:700;color:var(--white);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.bar-indigo{background:linear-gradient(90deg,#4f46e5,#6366f1)}
+.bar-green{background:linear-gradient(90deg,#16a34a,#22c55e)}
+.bar-blue{background:linear-gradient(90deg,#0284c7,#0ea5e9)}
+.bar-purple{background:linear-gradient(90deg,#7c3aed,#a78bfa)}
+.bar-orange{background:linear-gradient(90deg,#ea580c,#f97316)}
+.bar-red{background:linear-gradient(90deg,#dc2626,#ef4444);opacity:.5}
+.bar-yellow{background:linear-gradient(90deg,#d97706,#f59e0b);opacity:.5}
+.bar-cyan{background:linear-gradient(90deg,#0891b2,#06b6d4)}
+
+/* Milestone */
+.milestone-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.milestone-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;border-left:4px solid var(--accent);transition:transform .2s}
+.milestone-card:hover{transform:translateY(-2px)}
+.milestone-card .date{font-size:.75rem;color:var(--accent2);font-weight:700;text-transform:uppercase;letter-spacing:1px}
+.milestone-card .title{font-size:1rem;font-weight:700;color:var(--white);margin:6px 0}
+.milestone-card .desc{font-size:.8rem;color:var(--muted)}
+.milestone-card.done{border-left-color:var(--green)}
+.milestone-card.warn{border-left-color:var(--yellow)}
+.milestone-card.crit{border-left-color:var(--red)}
+
+/* Capacity */
+.capacity-row{display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--border)}
+.capacity-row:last-child{border:none}
+.cap-week{width:60px;font-size:.8rem;font-weight:700;color:var(--accent2)}
+.cap-dates{width:120px;font-size:.75rem;color:var(--muted)}
+.cap-bar-bg{flex:1;height:20px;background:rgba(255,255,255,.05);border-radius:10px;overflow:hidden}
+.cap-bar{height:100%;border-radius:10px;transition:width .5s}
+.cap-label{width:40px;text-align:right;font-size:.75rem;font-weight:700}
+.cap-note{width:120px;font-size:.7rem;color:var(--muted);text-align:right}
+
+/* Weekly Breakdown */
+.week-block{background:var(--card);border:1px solid var(--border);border-radius:12px;margin-bottom:16px;overflow:hidden}
+.week-header-bar{padding:16px 20px;display:flex;justify-content:space-between;align-items:center;cursor:pointer}
+.week-header-bar h3{font-size:1rem;font-weight:700}
+.week-header-bar .intensity{font-size:.75rem;padding:4px 12px;border-radius:20px;font-weight:600}
+.int-high{background:rgba(34,197,94,.2);color:var(--green)}
+.int-med{background:rgba(245,158,11,.2);color:var(--yellow)}
+.int-low{background:rgba(239,68,68,.2);color:var(--red)}
+.week-body{padding:0 20px 20px}
+.week-body table{margin-top:8px}
+.week-note{background:rgba(99,102,241,.08);border:1px solid rgba(99,102,241,.2);border-radius:8px;padding:12px 16px;margin-top:12px;font-size:.85rem;color:var(--accent2)}
+
+/* Print */
+@media print{
+  body{background:#fff;color:#000;padding:20px;font-size:11pt}
+  .header{background:#f0f0ff!important;border:2px solid #6366f1;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .header h1{-webkit-text-fill-color:#4338ca;color:#4338ca}
+  .header .sub,.header .org{color:#555}
+  .info-card,.section,.gantt-container,.week-block,.milestone-card{break-inside:avoid}
+  table{font-size:9pt}
+  .gantt-bar{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  .info-card,.milestone-card,.week-block,.gantt-container{background:#fafafa!important;border-color:#ddd!important}
+  th{background:#eef!important;color:#333!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  td{color:#222}
+  .section-title{color:#1e1b4b}
+  .capacity-row,.cap-bar-bg,.cap-bar{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}
+@page{size:A4 landscape;margin:15mm}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="org">NexAura Engineering</div>
+  <h1>Healthcare Management System — MVP Timeline</h1>
+  <div class="sub">14-Week Development Plan &bull; May 2026 — August 2026</div>
+</div>
+
+<!-- KEY INFO -->
+<div class="info-grid">
+  <div class="info-card accent"><div class="label">Start Date</div><div class="value">May 14, 2026</div></div>
+  <div class="info-card green"><div class="label">Target Launch</div><div class="value">Aug 19, 2026</div></div>
+  <div class="info-card red"><div class="label">Eid ul-Adha</div><div class="value">May 24 — 28</div></div>
+  <div class="info-card yellow"><div class="label">University Exams</div><div class="value">Jun 8 — 22</div></div>
+  <div class="info-card accent"><div class="label">Productive Weeks</div><div class="value">~11 of 14</div></div>
+  <div class="info-card green"><div class="label">Team Size</div><div class="value">5 Members</div></div>
+</div>
+
+<!-- TEAM -->
+<div class="section">
+  <div class="section-title"><span class="icon">👥</span> Development Team</div>
+  <table>
+    <thead><tr><th>Name</th><th>Role</th><th>Responsibilities</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Hassan Khan</strong></td><td><span class="role-badge role-lead">Project Director</span></td><td>task assignment, project management, code review,pr merge ,stakeholder reporting,technical contribution where needed</td></tr>
+      <tr><td><strong>Fahad</strong></td><td><span class="role-badge role-dev" style="background:rgba(6,182,212,.2);color:#06b6d4">Senior Developer</span></td><td>Development, code review support, repo structure, technical guidance to team</td></tr>
+      <tr><td><strong>Hifza</strong></td><td><span class="role-badge role-dev">Developer</span></td><td>Tasks assigned weekly by Project Director</td></tr>
+      <tr><td><strong>Abdullah</strong></td><td><span class="role-badge role-dev">Developer</span></td><td>Tasks assigned weekly by Project Director</td></tr>
+      <tr><td><strong>Rafay</strong></td><td><span class="role-badge role-dev">Developer</span></td><td>Tasks assigned weekly by Project Director</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- TEAM RITUALS -->
+<div class="section">
+  <div class="section-title"><span class="icon">📅</span> Weekly Rituals & Meeting Schedule</div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px">
+
+    <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;border-left:4px solid #6366f1">
+      <div style="font-size:.7rem;text-transform:uppercase;letter-spacing:1.5px;color:#818cf8;font-weight:700;margin-bottom:6px">Monday — Weekly Kickoff</div>
+      <div style="font-size:1rem;font-weight:700;color:var(--white);margin-bottom:8px">Official Team + Executive Meeting</div>
+      <div style="font-size:.85rem;color:var(--muted);line-height:1.7">
+        • Full team + executives (CEO &amp; CTO)<br>
+        • Set direction and priorities for the week<br>
+        • Review last week's progress<br>
+        • Assign tasks and resolve blockers
+      </div>
+    </div>
+
+    <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;border-left:4px solid #22c55e">
+      <div style="font-size:.7rem;text-transform:uppercase;letter-spacing:1.5px;color:#22c55e;font-weight:700;margin-bottom:6px">Tuesday — Thursday — Daily Standup</div>
+      <div style="font-size:1rem;font-weight:700;color:var(--white);margin-bottom:8px">Discord Voice Call — 10:00 to 11:00 AM</div>
+      <div style="font-size:.85rem;color:var(--muted);line-height:1.7">
+        • 1-hour daily sync with all developers<br>
+        • What did you do yesterday?<br>
+        • What are you working on today?<br>
+        • Any blockers?
+      </div>
+    </div>
+
+    <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;border-left:4px solid #f59e0b">
+      <div style="font-size:.7rem;text-transform:uppercase;letter-spacing:1.5px;color:#f59e0b;font-weight:700;margin-bottom:6px">Friday — Review &amp; Report</div>
+      <div style="font-size:1rem;font-weight:700;color:var(--white);margin-bottom:8px">Discord Voice 3:00–4:00 PM + Document Submission</div>
+      <div style="font-size:.85rem;color:var(--muted);line-height:1.7">
+        • Discord voice call with developers (3:00–4:00 PM)<br>
+        • Each developer submits a written weekly progress report<br>
+        • Reports submitted to executives (CEO &amp; CTO)<br>
+        • Review what was accomplished, what's pending
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- GANTT CHART -->
+<div class="section">
+  <div class="section-title"><span class="icon">📊</span> Gantt Chart — Development Timeline</div>
+  <div class="gantt-container">
+    <div class="gantt" id="gantt"></div>
+  </div>
+  <div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;padding:8px 0">
+    <span style="display:flex;align-items:center;gap:6px;font-size:.75rem;color:var(--muted)"><span style="width:14px;height:14px;border-radius:4px;background:linear-gradient(90deg,#4f46e5,#6366f1);display:inline-block"></span> Auth + Multi-Tenancy</span>
+    <span style="display:flex;align-items:center;gap:6px;font-size:.75rem;color:var(--muted)"><span style="width:14px;height:14px;border-radius:4px;background:linear-gradient(90deg,#16a34a,#22c55e);display:inline-block"></span> Receptionist Module</span>
+    <span style="display:flex;align-items:center;gap:6px;font-size:.75rem;color:var(--muted)"><span style="width:14px;height:14px;border-radius:4px;background:linear-gradient(90deg,#0284c7,#0ea5e9);display:inline-block"></span> Doctor Consultation</span>
+    <span style="display:flex;align-items:center;gap:6px;font-size:.75rem;color:var(--muted)"><span style="width:14px;height:14px;border-radius:4px;background:linear-gradient(90deg,#7c3aed,#a78bfa);display:inline-block"></span> Dashboard + Intelligence</span>
+    <span style="display:flex;align-items:center;gap:6px;font-size:.75rem;color:var(--muted)"><span style="width:14px;height:14px;border-radius:4px;background:linear-gradient(90deg,#dc2626,#ef4444);opacity:.5;display:inline-block"></span> Eid Break</span>
+    <span style="display:flex;align-items:center;gap:6px;font-size:.75rem;color:var(--muted)"><span style="width:14px;height:14px;border-radius:4px;background:linear-gradient(90deg,#d97706,#f59e0b);opacity:.5;display:inline-block"></span> Exams</span>
+    <span style="display:flex;align-items:center;gap:6px;font-size:.75rem;color:var(--muted)"><span style="width:14px;height:14px;border-radius:4px;background:linear-gradient(90deg,#0891b2,#06b6d4);display:inline-block"></span> Integration</span>
+  </div>
+</div>
+
+<!-- CAPACITY HEAT MAP -->
+<div class="section">
+  <div class="section-title"><span class="icon">🔥</span> Team Capacity Heat Map</div>
+  <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px" id="capacity"></div>
+</div>
+
+<!-- MILESTONES -->
+<div class="section">
+  <div class="section-title"><span class="icon">🎯</span> Key Milestones</div>
+  <div class="milestone-grid">
+    <div class="milestone-card done"><div class="date">May 18</div><div class="title">🏗️ Schema Finalized</div><div class="desc">All database tables agreed, org-level data ownership decided</div></div>
+    <div class="milestone-card"><div class="date">May 23</div><div class="title">🚀 Repo Ready</div><div class="desc">GitHub repo set up, Supabase connected, everyone runs locally</div></div>
+    <div class="milestone-card warn"><div class="date">Jun 4</div><div class="title">🔑 Auth + Basic CRUD</div><div class="desc">Login works, patients can be registered, basic doctor notes</div></div>
+    <div class="milestone-card"><div class="date">Jun 7</div><div class="title">📦 Pre-Exam Checkpoint</div><div class="desc">All work-in-progress merged, dev branch stable</div></div>
+    <div class="milestone-card crit"><div class="date">Jun 22</div><div class="title">📝 Exams Complete</div><div class="desc">Team returns fresh and ready for the main build</div></div>
+    <div class="milestone-card"><div class="date">Jul 5</div><div class="title">⚡ Core Features</div><div class="desc">Appointments, queue, AI transcription, dashboard queries</div></div>
+    <div class="milestone-card"><div class="date">Jul 19</div><div class="title">🏥 Full Feature Set</div><div class="desc">All MVP features coded and individually tested</div></div>
+    <div class="milestone-card crit"><div class="date">Jul 26</div><div class="title">🛑 Feature Freeze</div><div class="desc">No new features — only bug fixes and integration</div></div>
+    <div class="milestone-card"><div class="date">Aug 5</div><div class="title">✅ Integration Complete</div><div class="desc">Full patient journey works end-to-end</div></div>
+    <div class="milestone-card done"><div class="date">Aug 19</div><div class="title">🎉 MVP Launch</div><div class="desc">Deployed, documented, demo-ready</div></div>
+  </div>
+</div>
+
+<!-- WEEKLY BREAKDOWN -->
+<div class="section">
+  <div class="section-title"><span class="icon">📋</span> Week-by-Week Task Breakdown</div>
+  <div id="weeks"></div>
+</div>
+
+<script>
+// ============ GANTT CHART ============
+const weeks = [
+  {n:'W1',d:'May 14-18',eid:false,exam:false},
+  {n:'W2',d:'May 19-23',eid:false,exam:false},
+  {n:'W3',d:'May 24-28',eid:true,exam:false},
+  {n:'W4',d:'May 29-Jun 4',eid:false,exam:false},
+  {n:'W5',d:'Jun 5-7',eid:false,exam:false},
+  {n:'W6',d:'Jun 8-14',eid:false,exam:true},
+  {n:'W7',d:'Jun 15-22',eid:false,exam:true},
+  {n:'W8',d:'Jun 22-28',eid:false,exam:false},
+  {n:'W9',d:'Jun 29-Jul 5',eid:false,exam:false},
+  {n:'W10',d:'Jul 6-12',eid:false,exam:false},
+  {n:'W11',d:'Jul 13-19',eid:false,exam:false},
+  {n:'W12',d:'Jul 20-26',eid:false,exam:false},
+  {n:'W13',d:'Jul 27-Aug 5',eid:false,exam:false},
+  {n:'W14',d:'Aug 6-19',eid:false,exam:false}
+];
+
+const rows = [
+  {name:'🔐 Auth + Tenancy',bars:[
+    {start:0,end:1,cls:'bar-indigo',text:'Schema Design'},
+    {start:1,end:1.5,cls:'bar-indigo',text:'Migrations'},
+    {start:2,end:2.9,cls:'bar-red',text:'Eid'},
+    {start:3,end:4,cls:'bar-indigo',text:'Login + RBAC'},
+    {start:5,end:6.9,cls:'bar-yellow',text:'Exams'},
+    {start:7,end:7.9,cls:'bar-indigo',text:'Navigation'},
+    {start:8,end:8.9,cls:'bar-indigo',text:'User Mgmt'},
+    {start:9,end:9.9,cls:'bar-indigo',text:'Cross-Facility'},
+    {start:10,end:10.9,cls:'bar-indigo',text:'Hardening'},
+    {start:11,end:11.9,cls:'bar-indigo',text:'Polish'},
+  ]},
+  {name:'🏥 Receptionist',bars:[
+    {start:0,end:1,cls:'bar-green',text:'Schema Design'},
+    {start:1,end:1.5,cls:'bar-green',text:'Patient Search'},
+    {start:2,end:2.9,cls:'bar-red',text:'Eid'},
+    {start:3,end:4,cls:'bar-green',text:'Registration'},
+    {start:5,end:6.9,cls:'bar-yellow',text:'Exams'},
+    {start:7,end:7.9,cls:'bar-green',text:'Appointments'},
+    {start:8,end:8.9,cls:'bar-green',text:'Queue Mgmt'},
+    {start:9,end:9.9,cls:'bar-green',text:'Billing'},
+    {start:10,end:10.9,cls:'bar-green',text:'Receipts'},
+    {start:11,end:11.9,cls:'bar-green',text:'Dashboard'},
+  ]},
+  {name:'🩺 Doctor Module',bars:[
+    {start:0,end:1,cls:'bar-blue',text:'AI Research'},
+    {start:1,end:1.5,cls:'bar-blue',text:'UI Shell'},
+    {start:2,end:2.9,cls:'bar-red',text:'Eid'},
+    {start:3,end:4,cls:'bar-blue',text:'Notes + Rx'},
+    {start:5,end:6.9,cls:'bar-yellow',text:'Exams'},
+    {start:7,end:7.9,cls:'bar-blue',text:'Transcription'},
+    {start:8,end:8.9,cls:'bar-blue',text:'SOAP Notes'},
+    {start:9,end:9.9,cls:'bar-blue',text:'Safety + Labs'},
+    {start:10,end:10.9,cls:'bar-blue',text:'Summaries'},
+    {start:11,end:11.9,cls:'bar-blue',text:'Automation'},
+  ]},
+  {name:'📊 Dashboard',bars:[
+    {start:0,end:1,cls:'bar-purple',text:'Research'},
+    {start:1,end:1.5,cls:'bar-purple',text:'Layout'},
+    {start:2,end:2.9,cls:'bar-red',text:'Eid'},
+    {start:3,end:4,cls:'bar-purple',text:'KPI Cards'},
+    {start:5,end:6.9,cls:'bar-yellow',text:'Exams'},
+    {start:7,end:7.9,cls:'bar-purple',text:'Performance'},
+    {start:8,end:8.9,cls:'bar-purple',text:'NL Query'},
+    {start:9,end:9.9,cls:'bar-purple',text:'Leakage'},
+    {start:10,end:10.9,cls:'bar-purple',text:'AI Insights'},
+    {start:11,end:11.9,cls:'bar-purple',text:'Export'},
+  ]},
+  {name:'🔗 Integration',bars:[
+    {start:12,end:12.9,cls:'bar-cyan',text:'E2E Testing'},
+    {start:13,end:13.9,cls:'bar-cyan',text:'Launch Prep'},
+  ]},
+];
+
+function buildGantt(){
+  const g=document.getElementById('gantt');
+  // Header
+  let h=`<div class="gantt-header"><div class="label-col">Module</div><div class="timeline-col">`;
+  weeks.forEach(w=>{
+    let cls='week-header';
+    if(w.eid) cls+=' eid';
+    if(w.exam) cls+=' exam';
+    h+=`<div class="${cls}">${w.n}<br><span style="font-size:.55rem">${w.d}</span></div>`;
+  });
+  h+=`</div></div>`;
+  // Rows
+  rows.forEach(r=>{
+    h+=`<div class="gantt-row"><div class="label-col">${r.name}</div><div class="timeline-col" style="position:relative">`;
+    weeks.forEach((w,i)=>{
+      let cls='week-cell';
+      if(w.eid) cls+=' eid-bg';
+      if(w.exam) cls+=' exam-bg';
+      h+=`<div class="${cls}"></div>`;
+    });
+    r.bars.forEach(b=>{
+      const left=(b.start/weeks.length*100)+'%';
+      const width=((b.end-b.start+.1)/weeks.length*100)+'%';
+      h+=`<div class="gantt-bar ${b.cls}" style="left:${left};width:${width}">${b.text}</div>`;
+    });
+    h+=`</div></div>`;
+  });
+  g.innerHTML=h;
+}
+buildGantt();
+
+// ============ CAPACITY HEAT MAP ============
+const capData=[
+  {w:'W1',d:'May 14-18',pct:90,note:'Foundation',color:'#22c55e'},
+  {w:'W2',d:'May 19-23',pct:60,note:'Pre-Eid',color:'#f59e0b'},
+  {w:'W3',d:'May 24-28',pct:10,note:'🕌 Eid Break',color:'#ef4444'},
+  {w:'W4',d:'May 29-Jun 4',pct:90,note:'CRITICAL Sprint',color:'#22c55e'},
+  {w:'W5',d:'Jun 5-7',pct:30,note:'Pre-Exam',color:'#f97316'},
+  {w:'W6',d:'Jun 8-14',pct:10,note:'📝 Exams',color:'#ef4444'},
+  {w:'W7',d:'Jun 15-22',pct:10,note:'📝 Exams',color:'#ef4444'},
+  {w:'W8',d:'Jun 22-28',pct:80,note:'Reboot',color:'#22c55e'},
+  {w:'W9',d:'Jun 29-Jul 5',pct:90,note:'Full Speed',color:'#22c55e'},
+  {w:'W10',d:'Jul 6-12',pct:90,note:'Full Speed',color:'#22c55e'},
+  {w:'W11',d:'Jul 13-19',pct:90,note:'Full Speed',color:'#22c55e'},
+  {w:'W12',d:'Jul 20-26',pct:80,note:'Feature Freeze',color:'#f59e0b'},
+  {w:'W13',d:'Jul 27-Aug 5',pct:90,note:'Integration',color:'#06b6d4'},
+  {w:'W14',d:'Aug 6-19',pct:80,note:'Launch Prep',color:'#06b6d4'},
+];
+let capHtml='';
+capData.forEach(c=>{
+  capHtml+=`<div class="capacity-row">
+    <div class="cap-week">${c.w}</div>
+    <div class="cap-dates">${c.d}</div>
+    <div class="cap-bar-bg"><div class="cap-bar" style="width:${c.pct}%;background:${c.color}"></div></div>
+    <div class="cap-label" style="color:${c.color}">${c.pct}%</div>
+    <div class="cap-note">${c.note}</div>
+  </div>`;
+});
+document.getElementById('capacity').innerHTML=capHtml;
+
+// ============ WEEKLY BREAKDOWN ============
+const weeklyData=[
+  {title:'Week 1 — Foundation Sprint',dates:'May 14 — 18',int:'HIGH',intCls:'int-high',
+   note:'Schema design is ALREADY in progress. Org-level data ownership agreed by Hassam.',
+   tasks:[
+    ['Hifza + Fahad','Finalize database schema (all tables)','Complete schema doc'],
+    ['Abdullah','Research AI transcription (Whisper, Google, Azure)','Comparison report'],
+    ['Rafay','Research charting libs + NL query approach','Tech recommendation'],
+    ['Hassan','Review schemas, draft API contracts','API contracts doc'],
+   ]},
+  {title:'Week 2 — Pre-Eid Setup',dates:'May 19 — 23',int:'MED',intCls:'int-med',
+   note:'Finish setup tasks that feel "complete" before Eid break. Don\'t start big features.',
+   tasks:[
+    ['Hassan','Set up repo structure + Supabase + shared types','Ready-to-code repo'],
+    ['TBD','Apply schema to Supabase (migrations)','Database tables live'],
+    ['TBD','Patient search API (basic)','Search endpoint works'],
+    ['TBD','Consultation workspace UI shell','Basic page layout'],
+    ['TBD','Dashboard layout + KPI card skeletons','Dashboard shell'],
+   ]},
+  {title:'Week 3 — Eid ul-Adha 🕌',dates:'May 24 — 28',int:'LOW',intCls:'int-low',
+   note:'NO mandatory work. Enjoy Eid with family. We resume hard on May 29.',tasks:[]},
+  {title:'Week 4 — Post-Eid Critical Sprint 🔥',dates:'May 29 — Jun 4',int:'HIGH',intCls:'int-high',
+   note:'THE most important week before exams. Whatever gets done here is banked for the 2-week exam gap.',
+   tasks:[
+    ['TBD','Login + Signup + Session + RBAC middleware','Working auth flow'],
+    ['TBD','Patient registration form + returning patient view','Full patient CRUD'],
+    ['TBD','Clinical note editor + prescription panel (manual)','Doctor can write notes & Rx'],
+    ['TBD','Connect KPIs to real data','Live dashboard cards'],
+   ]},
+  {title:'Week 5 — Pre-Exam Wrap',dates:'Jun 5 — 7',int:'LOW',intCls:'int-low',
+   note:'Wrap up work, push clean PRs. Team lead merges everything. Dev branch must be stable.',
+   tasks:[
+    ['Everyone','Wrap in-progress work, push clean PRs','All PRs merged'],
+    ['Hassan','Merge all PRs, ensure dev branch stability','Stable dev branch'],
+    ['Everyone','Document progress in module READMEs','Written status'],
+   ]},
+  {title:'Weeks 6–7 — University Exams 📝',dates:'Jun 8 — 22',int:'LOW',intCls:'int-low',
+   note:'NO mandatory coding.  light research ',tasks:[]},
+  {title:'Week 8 — Post-Exam Reboot',dates:'Jun 22 — 28',int:'HIGH',intCls:'int-high',
+   note:'Day 1 back: 30-min call to reset context. Show everyone where they left off.',
+   tasks:[
+    ['TBD','Role-based navigation (menus per role)','Role-specific UI'],
+    ['TBD','Appointment booking (create, reschedule, cancel)','Full appointment flow'],
+    ['TBD','AI transcription integration (speech-to-text)','Record → transcribe works'],
+    ['TBD','Doctor performance comparison table','Performance metrics view'],
+   ]},
+  {title:'Week 9 — Core Features',dates:'Jun 29 — Jul 5',int:'HIGH',intCls:'int-high',note:'',
+   tasks:[
+    ['TBD','User management screen (admin creates users)','Admin CRUD users'],
+    ['TBD','Queue management (unified queue, tokens, walk-ins)','Live queue system'],
+    ['TBD','AI SOAP note generation from transcript','Auto-generated clinical notes'],
+    ['TBD','Natural language query interface','Chat → data answers'],
+   ]},
+  {title:'Week 10 — Advanced Features',dates:'Jul 6 — 12',int:'HIGH',intCls:'int-high',note:'',
+   tasks:[
+    ['TBD','Cross-facility access controls + audit logging','Logged cross-facility access'],
+    ['TBD','Auto-invoice creation + payment processing','Auto-billing works'],
+    ['TBD','Medication safety checks + lab order entry','Allergy/interaction warnings'],
+    ['TBD','Billing leakage monitoring + drill-down','Revenue leakage alerts'],
+   ]},
+  {title:'Week 11 — Completion Sprint',dates:'Jul 13 — 19',int:'HIGH',intCls:'int-high',note:'',
+   tasks:[
+    ['TBD','Permission hardening (API + DB enforcement)','Security audit pass'],
+    ['TBD','Receipt generation (PDF, WhatsApp) + balance alerts','Digital receipts'],
+    ['TBD','Patient-friendly summary + automated delivery','WhatsApp summaries'],
+    ['TBD','AI narrative insights + chart visualizations','Dashboard storytelling'],
+   ]},
+  {title:'Week 12 — Feature Freeze 🛑',dates:'Jul 20 — 26',int:'MED',intCls:'int-med',
+   note:'LAST week for new features. After this — only bug fixes and integration.',
+   tasks:[
+    ['TBD','Notifications integration + final polish','Complete auth module'],
+    ['TBD','Waiting room display + follow-up scheduling','Complete receptionist module'],
+    ['TBD','Consultation auto-complete (approve → triggers all)','Complete doctor module'],
+    ['TBD','Role-based filtering + export PDF/Excel','Complete dashboard module'],
+   ]},
+  {title:'Week 13 — Integration Testing',dates:'Jul 27 — Aug 5',int:'HIGH',intCls:'int-high',
+   note:'Full patient journey test. Fix everything that breaks when modules connect.',
+   tasks:[
+    ['Everyone','End-to-end patient journey testing','All modules work together'],
+    ['Everyone','Fix cross-module bugs','Zero integration errors'],
+    ['Everyone','UI/UX polish, responsive, loading states','Polished interface'],
+    ['Sufyan/Hassam','Stakeholder review + feedback','Feedback incorporated'],
+   ]},
+  {title:'Week 14 — Launch Prep 🚀',dates:'Aug 6 — 19',int:'MED',intCls:'int-med',
+   note:'Security audit, documentation, demo prep, deployment.',
+   tasks:[
+    ['Team','Security audit — all permissions tested','Security sign-off'],
+    ['Team','Bug fixes from testing','Zero critical bugs'],
+    ['Team','Documentation (README, setup, API docs)','Complete docs'],
+    ['Hassan + Team','Final stakeholder demo','Demo approved'],
+    ['Hassan','Deployment to staging/production','🎉 MVP LIVE'],
+   ]},
+];
+
+let wHtml='';
+weeklyData.forEach(w=>{
+  wHtml+=`<div class="week-block">
+    <div class="week-header-bar">
+      <h3>${w.title} <span style="font-size:.8rem;color:var(--muted);font-weight:400;margin-left:8px">${w.dates}</span></h3>
+      <span class="intensity ${w.intCls}">${w.int}</span>
+    </div><div class="week-body">`;
+  if(w.tasks.length>0){
+    wHtml+=`<table><thead><tr><th>Assigned To</th><th>Task</th><th>Deliverable</th></tr></thead><tbody>`;
+    w.tasks.forEach(t=>{wHtml+=`<tr><td><strong>${t[0]}</strong></td><td>${t[1]}</td><td>${t[2]}</td></tr>`;});
+    wHtml+=`</tbody></table>`;
+  } else {
+    wHtml+=`<p style="color:var(--muted);font-style:italic;padding:8px 0">No mandatory tasks this week.</p>`;
+  }
+  if(w.note) wHtml+=`<div class="week-note">💡 ${w.note}</div>`;
+  wHtml+=`</div></div>`;
+});
+document.getElementById('weeks').innerHTML=wHtml;
+</script>
+</body>
+</html>
